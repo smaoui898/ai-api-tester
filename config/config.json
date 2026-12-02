@@ -1,0 +1,11 @@
+{
+  "api": {
+    "base_url": "http://localhost:8080",
+    "openapi_url": "http://localhost:8080/v3/api-docs"
+  },
+  "auth": {
+    "login_endpoint": "/api/auth/login",
+    "email": "admin@inno.tn",
+    "password": "password123"
+  }
+}
