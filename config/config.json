@@ -4,8 +4,75 @@
     "openapi_url": "http://localhost:8080/v3/api-docs"
   },
   "auth": {
+    "enabled": true,
+    "type": "bearer",
     "login_endpoint": "/api/auth/login",
-    "email": "admin@inno.tn",
-    "password": "password123"
+    "credentials": {
+      "email": "admin@inno.tn",
+      "password": "password123"
+    },
+    "token_key": "token",
+    "header_name": "Authorization",
+    "token_prefix": "Bearer",
+    "extract": {
+      "societeId": "societes.0.id"
+    }
+  },
+  "llm": {
+    "provider_order": [
+      "gemini",
+      "openrouter",
+      "ollama"
+    ],
+    "temperature": 0.7,
+    "timeout_seconds": 45,
+    "providers": {
+      "gemini": {
+        "models": [
+          "gemini-4-hydrogen",
+          "gemini-3.8-flash",
+          "gemini-3.7-flash",
+          "gemini-3.6-flash",
+          "gemini-3.5-flash-lite"
+        ],
+        "api_key_envs": [
+          "GEMINI_API_KEY-Smaoui",
+          "GEMINI_API_KEY-Wassim"
+        ]
+      },
+      "openrouter": {
+        "models": [
+          "openai/gpt-oss-120b",
+          "openai/gpt-oss-20b",
+          "nvidia/nemotron-3-ultra:free",
+          "baidu/ernie-5.5-flash-preview:free",
+          "google/gemma-4-26b-a4b-it:free"
+        ],
+        "api_key_envs": [
+          "OPENROUTER_API_KEY-Smaoui",
+          "OPENROUTER_API_KEY-Wassim"
+        ]
+      },
+      "ollama": {
+        "models": [
+          "qwen2.5-coder:7b",
+          "llama3.1"
+        ],
+        "base_url": "http://localhost:11434"
+      }
+    }
+  },
+  "lookups": {
+    "/api/sites/{id}": "/api/societes/{societeId}/sites",
+    "siteId": "/api/societes/{societeId}/sites"
+  },
+  "execution": {
+    "allow_destructive": false
+  },
+  "validation": {
+    "allow_null": true
+  },
+  "test_files": {
+    "file": "test_files/sample.xlsx"
   }
 }

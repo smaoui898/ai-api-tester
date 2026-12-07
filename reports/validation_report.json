@@ -1,0 +1,603 @@
+{
+  "api_title": "InnoBusiness API",
+  "api_version": "1.0.0",
+  "api_base_url": "http://localhost:8080",
+  "generated_at": "2026-12-06T22:13:29.327155+00:00",
+  "total_openapi_endpoints": 43,
+  "tested_endpoints": 1,
+  "untested_endpoints": 42,
+  "endpoint_coverage_pct": 2.33,
+  "total_tests": 2,
+  "passed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "pass_rate_pct": 100.0,
+  "valid_tests_pct": 100.0,
+  "schemas_validated": 1,
+  "schema_compliant_count": 1,
+  "contract_compliance_pct": 100.0,
+  "server_5xx_count": 0,
+  "avg_response_time_ms": 9.0,
+  "max_response_time_ms": 13.0,
+  "by_category": {
+    "positive": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "security": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "endpoint_coverage": [
+    {
+      "method": "PUT",
+      "path": "/api/societes/{id}",
+      "tags": [
+        "Sociétés"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/societes/{id}",
+      "tags": [
+        "Sociétés"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/societes/{id}/manager",
+      "tags": [
+        "Sociétés"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/societes/{id}/manager",
+      "tags": [
+        "Sociétés"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/sites/{id}",
+      "tags": [
+        "Sites"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/sites/{id}",
+      "tags": [
+        "Sites"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/shifts/{id}",
+      "tags": [
+        "Shifts"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/shifts/{id}",
+      "tags": [
+        "Shifts"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/managers/{id}",
+      "tags": [
+        "Managers"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/managers/{id}",
+      "tags": [
+        "Managers"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/beneficiaires/{id}",
+      "tags": [
+        "Bénéficiaires"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/beneficiaires/{id}",
+      "tags": [
+        "Bénéficiaires"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "PUT",
+      "path": "/api/activites/{id}",
+      "tags": [
+        "Activités"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/activites/{id}",
+      "tags": [
+        "Activités"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/societes",
+      "tags": [
+        "Sociétés"
+      ],
+      "tested": true,
+      "tests_total": 2,
+      "tests_passed": 2,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": [
+        "positive",
+        "security"
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/societes",
+      "tags": [
+        "Sociétés"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/societes/{societeId}/sites",
+      "tags": [
+        "Sites"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/societes/{societeId}/sites",
+      "tags": [
+        "Sites"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/shifts",
+      "tags": [
+        "Shifts"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/shifts",
+      "tags": [
+        "Shifts"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/reservations",
+      "tags": [
+        "Réservations"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/reservations",
+      "tags": [
+        "Réservations"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/planifications",
+      "tags": [
+        "Planifications"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/planifications",
+      "tags": [
+        "Planifications"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/managers",
+      "tags": [
+        "Managers"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/managers",
+      "tags": [
+        "Managers"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/import-planification",
+      "tags": [
+        "Import Planification"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/beneficiaires",
+      "tags": [
+        "Bénéficiaires"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/beneficiaires",
+      "tags": [
+        "Bénéficiaires"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/beneficiaires/import",
+      "tags": [
+        "Bénéficiaires"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "tags": [
+        "Authentification"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "tags": [
+        "Authentification"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/activites",
+      "tags": [
+        "Activités"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "POST",
+      "path": "/api/activites",
+      "tags": [
+        "Activités"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/reservations/route",
+      "tags": [
+        "Réservations"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/planifications/shifts-disponibles",
+      "tags": [
+        "Planifications"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/import-planification/modele",
+      "tags": [
+        "Import Planification"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/beneficiaires/modele",
+      "tags": [
+        "Bénéficiaires"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "GET",
+      "path": "/api/beneficiaires/export",
+      "tags": [
+        "Bénéficiaires"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/shifts/{id}/beneficiaires",
+      "tags": [
+        "Shifts"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/reservations/{id}",
+      "tags": [
+        "Réservations"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/planifications/{id}",
+      "tags": [
+        "Planifications"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/managers/{societeId}/assign",
+      "tags": [
+        "Managers"
+      ],
+      "tested": false,
+      "tests_total": 0,
+      "tests_passed": 0,
+      "tests_failed": 0,
+      "tests_skipped": 0,
+      "categories_covered": []
+    }
+  ],
+  "discrepancies": [],
+  "run_id": 3
+}

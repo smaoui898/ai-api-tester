@@ -1,0 +1,62 @@
+{
+  "api_base_url": "http://localhost:8080",
+  "executed_at": "2026-12-06T22:13:28.984363+00:00",
+  "health_check_ok": true,
+  "health_check_url": "http://localhost:8080/v3/api-docs",
+  "health_check_message": "API accessible (HTTP 200)",
+  "pytest_exit_code": 0,
+  "execution_error": null,
+  "filters": {},
+  "total_tests": 2,
+  "passed": 2,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "total_duration_ms": 322.34,
+  "by_category": {
+    "positive": {
+      "PASSED": 1
+    },
+    "security": {
+      "PASSED": 1
+    }
+  },
+  "results": [
+    {
+      "nodeid": "test_societes.py::test_get_societes__happy_path_valid_request",
+      "test_name": "test_get_societes__happy_path_valid_request",
+      "resource": "test_societes.py",
+      "category": "positive",
+      "method": "GET",
+      "endpoint": "/api/societes",
+      "url": "http://localhost:8080/api/societes",
+      "expected_status": 200,
+      "status_code": 200,
+      "response_time_ms": 13.0,
+      "pytest_duration_ms": 22.71,
+      "outcome": "PASSED",
+      "content_type": "application/json",
+      "response_body": "[{\"id\":\"d179b2b9-0584-40d0-bb0c-0f3ccbf4ed2c\",\"societeCode\":\"89813\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"TechNova Solutions\",\"identifiantUnique\":\"TN-1796573407_4f5769\",\"adresse\":\"12 Rue de la République\",\"ville\":\"Lyon\",\"emailSociete\":\"contact@technova1796573407_4f5769.fr\",\"telephoneSociete\":\"+33 4 78 12 34 56\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-07-13T12:52:49.371087\"},{\"id\":\"157f6653-8e6e-422d-8b70-aee4c5d0fbca\",\"societeCode\":\"75348\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Éditions Tanger Bleue SARL\",\"identifiantUnique\":\"ICE-1796415886_d416e6\",\"adresse\":\"24 rue des Orangers, Résidence Al Firdaous, bureau 3\",\"ville\":\"Rabat\",\"emailSociete\":\"contact-1796415886_d416e6@tanger-bleue.ma\",\"telephoneSociete\":\"+212 5 37 82 14 90\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-04T21:24:46.814924\"},{\"id\":\"072a7c17-7d13-4839-b91d-eb6a60cbe0b3\",\"societeCode\":\"64148\",\"typeSociete\":\"INSTANT\",\"raisonSociale\":\"Cabinet Verrière Conseil\",\"identifiantUnique\":null,\"adresse\":null,\"ville\":\"Casablanca\",\"emailSociete\":null,\"telephoneSociete\":null,\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-04T21:24:46.863967\"},{\"id\":\"e93650c0-1ed3-47e5-b8b9-533b4d82c590\",\"societeCode\":\"64522\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"TechNova Solutions\",\"identifiantUnique\":\"TN-2024-1796583988_a2e73c\",\"adresse\":\"12 Rue de la République, 75001 Paris\",\"ville\":\"Paris\",\"emailSociete\":\"contact@technova.example.com\",\"telephoneSociete\":\"+33 1 23 45 67 89\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T17:41:30.395901\"},{\"id\":\"d343333a-bc9e-4287-a0c0-4311a911912b\",\"societeCode\":\"86196\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Éditions Tanger Bleue SARL\",\"identifiantUnique\":\"ICE-1796573407_d6f62a\",\"adresse\":\"24 rue des Orangers, Résidence Al Firdaous, bureau 3\",\"ville\":\"Rabat\",\"emailSociete\":\"contact-1796573407_d6f62a@tanger-bleue.ma\",\"telephoneSociete\":\"+212 5 37 82 14 90\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T17:10:07.341716\"},{\"id\":\"4ea6d67f-cf76-4c96-80b1-1d2dd253c14d\",\"societeCode\":\"81763\",\"typeSociete\":\"INSTANT\",\"raisonSociale\":\"Cabinet Verrière Conseil\",\"identifiantUnique\":null,\"adresse\":null,\"ville\":\"Casablanca\",\"emailSociete\":null,\"telephoneSociete\":null,\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T17:10:07.386716\"},{\"id\":\"4e1e8bbe-b314-42da-adfc-b652cede003d\",\"societeCode\":\"51457\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"TechNova Solutions\",\"identifiantUnique\":\"TN-1796575221_7cb552\",\"adresse\":\"12 Rue de la République\",\"ville\":\"Lyon\",\"emailSociete\":\"contact@technova1796575221_7cb552.fr\",\"telephoneSociete\":\"+33 4 78 12 34 56\",\"managerId\":\"84d20d67-6709-4768-aa4a-5d68a9f3e335\",\"active\":true,\"createdAt\":\"2026-07-13T13:44:34.644718\"},{\"id\":\"35a18462-5871-4585-8610-309745e728ed\",\"societeCode\":\"52282\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Éditions Tanger Bleue SARL\",\"identifiantUnique\":\"ICE-1796575221_86977d\",\"adresse\":\"24 rue des Orangers, Résidence Al Firdaous, bureau 3\",\"ville\":\"Rabat\",\"emailSociete\":\"contact-1796575221_86977d@tanger-bleue.ma\",\"telephoneSociete\":\"+212 5 37 82 14 90\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T17:40:21.775085\"},{\"id\":\"7e75fb59-5874-40fc-acd9-b2ea3a45f040\",\"societeCode\":\"48646\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Atelier Méridien SAS\",\"identifiantUnique\":\"ID-1796593837_4fce56\",\"adresse\":\"19 Rue Sainte-Catherine\",\"ville\":\"Bordeaux\",\"emailSociete\":\"contact_1796593837_4fce56@atelier-meridien.fr\",\"telephoneSociete\":\"+33556841290\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-04T21:15:28.055735\"},{\"id\":\"58e2d53a-052f-4451-bd60-36c8a6c359ca\",\"societeCode\":\"20597\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Société du Soleil\",\"identifiantUnique\":\"SUN-1796585162_aab34c\",\"adresse\":\"12 Rue des Lumières\",\"ville\":\"Lyon\",\"emailSociete\":\"contact@societe-sun.com\",\"telephoneSociete\":\"+33 4 78 12 34 56\",\"managerId\":\"e20863a8-2dba-41d9-9121-196490a41b14\",\"active\":true,\"createdAt\":\"2026-07-29T14:04:14.860679\"},{\"id\":\"e13349f0-1966-44dd-9ff7-3014b8e13049\",\"societeCode\":\"90358\",\"typeSociete\":\"INSTANT\",\"raisonSociale\":\"Cabinet Verrière Conseil\",\"identifiantUnique\":null,\"adresse\":null,\"ville\":\"Casablanca\",\"emailSociete\":null,\"telephoneSociete\":null,\"managerId\":\"d9e32c21-fb3e-4767-97ac-e7e526fbe3ff\",\"active\":true,\"createdAt\":\"2026-12-06T17:41:30.445423\"},{\"id\":\"a3864070-ff64-43c2-b1ea-ea7179e52661\",\"societeCode\":\"35239\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Atelier Cobalt Conseil\",\"identifiantUnique\":null,\"adresse\":\"12 rue des Lilas\",\"ville\":\"Nantes\",\"emailSociete\":\"contact@ateliercobalt.fr\",\"telephoneSociete\":\"+33 2 40 18 72 63\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T20:26:03.206077\"},{\"id\":\"d3c664f6-3171-4828-909a-7a25e130caea\",\"societeCode\":\"65768\",\"typeSociete\":\"INSTANT\",\"raisonSociale\":\"Studio Mistral Design\",\"identifiantUnique\":null,\"adresse\":\"8 quai de la Fosse\",\"ville\":\"Nantes\",\"emailSociete\":\"bonjour@studiomistral.fr\",\"telephoneSociete\":\"+33 2 51 84 09 22\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T20:26:03.381185\"},{\"id\":\"60370c7d-1bc3-4949-928b-8d9bcd59e62f\",\"societeCode\":\"12995\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Établissements Benjelloun Fils 1796586137_795f3e\",\"identifiantUnique\":\"ICE-002847193000056\",\"adresse\":\"24 boulevard Zerktouni, étage 3\",\"ville\":\"Casablanca\",\"emailSociete\":\"contact@benjelloun-fils.ma\",\"telephoneSociete\":\"+212522458137\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T20:42:17.813803\"},{\"id\":\"a8e45fd4-577c-40b2-a960-359d5c53d82c\",\"societeCode\":\"62923\",\"typeSociete\":\"INSTANT\",\"raisonSociale\":\"Studio Meridian Conseil 1796586137_a6a343\",\"identifiantUnique\":null,\"adresse\":null,\"ville\":null,\"emailSociete\":null,\"telephoneSociete\":null,\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T20:42:17.846803\"},{\"id\":\"ec0fab98-8094-48c4-82ac-3cba273392cb\",\"societeCode\":\"12556\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Atlas Numérique SARL\",\"identifiantUnique\":\"RNE-284719\",\"adresse\":\"27 Boulevard Zerktouni\",\"ville\":\"Casablanca\",\"emailSociete\":\"contact@atlasnum.ma\",\"telephoneSociete\":\"+212522456789\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T21:09:06.153892\"},{\"id\":\"d21f7b01-5237-4e51-a400-2d37b5bc53eb\",\"societeCode\":\"82837\",\"typeSociete\":\"BUSINESS\",\"raisonSociale\":\"Tech Solutions 1796593838_0f7dc5\",\"identifiantUnique\":\"1234567A\",\"adresse\":\"15 Avenue Habib Bourguiba\",\"ville\":\"Tunis\",\"emailSociete\":\"contact_1796593838_0f7dc5@techsolutions.tn\",\"telephoneSociete\":\"+21671234567\",\"managerId\":null,\"active\":true,\"createdAt\":\"2026-12-06T22:50:38.376183\"}]",
+      "response_truncated": false,
+      "error_message": null
+    },
+    {
+      "nodeid": "test_societes.py::test_get_societes__security_without_token",
+      "test_name": "test_get_societes__security_without_token",
+      "resource": "test_societes.py",
+      "category": "security",
+      "method": "GET",
+      "endpoint": "/api/societes",
+      "url": "http://localhost:8080/api/societes",
+      "expected_status": 401,
+      "status_code": 401,
+      "response_time_ms": 5.0,
+      "pytest_duration_ms": 6.73,
+      "outcome": "PASSED",
+      "content_type": "application/json;charset=ISO-8859-1",
+      "response_body": "{\"error\":\"Non autorisé\",\"message\":\"Full authentication is required to access this resource\"}",
+      "response_truncated": false,
+      "error_message": null
+    }
+  ]
+}

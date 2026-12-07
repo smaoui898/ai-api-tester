@@ -32,7 +32,7 @@ class OpenAPIParser:
         """Charge la spécification depuis une URL ou un fichier local."""
         if isinstance(self.source, dict):
             self.raw_spec = self.source
-            return self.raw_spec
+            return self._check_spec()
 
         source_str = str(self.source).strip()
 
@@ -44,7 +44,7 @@ class OpenAPIParser:
                 self.raw_spec = response.json()
             except ValueError:
                 self.raw_spec = yaml.safe_load(response.text)
-            return self.raw_spec
+            return self._check_spec()
 
         # Cas 2 : Fichier local
         path = Path(source_str)
@@ -57,7 +57,18 @@ class OpenAPIParser:
         else:
             self.raw_spec = json.loads(content)
 
-        return self.raw_spec
+        return self._check_spec()
+
+    def _check_spec(self) -> Dict[str, Any]:
+        """Vérifie qu'il s'agit bien d'une spécification OpenAPI 3.x."""
+        spec = self.raw_spec
+        if (
+            not isinstance(spec, dict)
+            or not str(spec.get("openapi", "")).startswith("3.")
+            or not isinstance(spec.get("paths"), dict)
+        ):
+            raise ValueError("Document invalide : spécification OpenAPI 3.x attendue.")
+        return spec
 
     def resolve_ref(self, ref: str, root: Dict[str, Any], visited: Optional[set] = None) -> Dict[str, Any]:
         """
@@ -74,7 +85,8 @@ class OpenAPIParser:
         if not ref.startswith("#/"):
             return {"type": "string", "description": f"External ref unsupported: {ref}"}
 
-        parts = ref.lstrip("#/").split("/")
+        # Décodage JSON Pointer (~1 -> /, ~0 -> ~)
+        parts = [p.replace("~1", "/").replace("~0", "~") for p in ref[2:].split("/")]
         current: Any = root
         for part in parts:
             if isinstance(current, dict) and part in current:
@@ -87,32 +99,55 @@ class OpenAPIParser:
 
         return current if isinstance(current, dict) else {}
 
-    def _resolve_schema(self, schema: Dict[str, Any], root: Dict[str, Any]) -> Dict[str, Any]:
-        """Résout un schéma en profondeur (y compris les $ref dans properties)."""
+    def _resolve_schema(
+        self, schema: Dict[str, Any], root: Dict[str, Any], seen: frozenset = frozenset()
+    ) -> Dict[str, Any]:
+        """
+        Résout un schéma en profondeur, sans modifier la spécification d'origine.
+        `seen` contient les $ref de la branche courante (détection des cycles).
+        """
         if not isinstance(schema, dict):
             return {}
 
         if "$ref" in schema:
-            resolved = self.resolve_ref(schema["$ref"], root)
-            schema_copy = resolved.copy()
-            for k, v in schema.items():
-                if k != "$ref":
-                    schema_copy[k] = v
-            schema = schema_copy
+            ref = schema["$ref"]
+            if ref in seen:
+                return {"type": "object", "description": f"Circular reference to {ref}"}
+            seen = seen | {ref}
+            siblings = {k: v for k, v in schema.items() if k != "$ref"}
+            schema = {**self.resolve_ref(ref, root), **siblings}
 
-        if "properties" in schema and isinstance(schema["properties"], dict):
-            resolved_props = {}
-            for prop_name, prop_val in schema["properties"].items():
-                if isinstance(prop_val, dict):
-                    resolved_props[prop_name] = self._resolve_schema(prop_val, root)
-                else:
-                    resolved_props[prop_name] = prop_val
-            schema["properties"] = resolved_props
+        result = dict(schema)  # copie : raw_spec reste intact
 
-        if "items" in schema and isinstance(schema["items"], dict):
-            schema["items"] = self._resolve_schema(schema["items"], root)
+        if isinstance(result.get("properties"), dict):
+            result["properties"] = {
+                name: self._resolve_schema(val, root, seen) if isinstance(val, dict) else val
+                for name, val in result["properties"].items()
+            }
 
-        return schema
+        for key in ("items", "additionalProperties", "not"):
+            if isinstance(result.get(key), dict):
+                result[key] = self._resolve_schema(result[key], root, seen)
+
+        for key in ("allOf", "oneOf", "anyOf"):
+            if isinstance(result.get(key), list):
+                result[key] = [self._resolve_schema(s, root, seen) for s in result[key]]
+
+        # allOf (héritage) : on fusionne les propriétés et les champs requis
+        if "allOf" in result:
+            props = dict(result.get("properties", {}))
+            required = list(result.get("required", []))
+            for part in result.pop("allOf"):
+                props.update(part.get("properties", {}))
+                required += [r for r in part.get("required", []) if r not in required]
+                for k, v in part.items():
+                    if k not in ("properties", "required"):
+                        result.setdefault(k, v)
+            result["properties"] = props
+            if required:
+                result["required"] = required
+
+        return result
 
     def parse(self) -> APISpecification:
         """Parse la spécification brute et retourne une instance de APISpecification."""
@@ -156,15 +191,21 @@ class OpenAPIParser:
 
                 # Sécurité
                 op_security = op.get("security", global_security)
-                is_auth = len(op_security) > 0
+                # [] = public ; {} dans la liste = authentification facultative
+                is_auth = bool(op_security) and all(op_security)
 
                 # Paramètres (Path, Query, Header)
                 parameters: List[ParameterInfo] = []
                 all_params = common_params + op.get("parameters", [])
 
+                # Un paramètre d'opération remplace le paramètre commun de même (nom, emplacement)
+                merged: Dict[tuple, Dict[str, Any]] = {}
                 for p in all_params:
                     if "$ref" in p:
                         p = self.resolve_ref(p["$ref"], self.raw_spec)
+                    merged[(p.get("name"), p.get("in"))] = p
+
+                for p in merged.values():
 
                     p_name = p.get("name", "")
                     p_in = p.get("in", "query")

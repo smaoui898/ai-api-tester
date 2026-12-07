@@ -1,0 +1,41 @@
+{
+  "api_title": "InnoBusiness API",
+  "api_version": "1.0.0",
+  "total_endpoints": 1,
+  "total_scenarios": 2,
+  "suites": [
+    {
+      "endpoint_id": "GET /api/societes",
+      "path": "/api/societes",
+      "method": "GET",
+      "provider_used": "deterministic",
+      "model_used": "rules-v1",
+      "scenarios": [
+        {
+          "name": "happy_path_valid_request",
+          "description": "Requête nominale valide sur GET /api/societes",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "security_without_token",
+          "description": "Vérifie le rejet HTTP 401 sans token d'authentification",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        }
+      ],
+      "rejected": [],
+      "error": null
+    }
+  ]
+}
