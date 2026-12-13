@@ -2,32 +2,44 @@
   "api_title": "InnoBusiness API",
   "api_version": "1.0.0",
   "api_base_url": "http://localhost:8080",
-  "generated_at": "2026-12-06T22:13:29.327155+00:00",
+  "generated_at": "2026-12-07T18:51:10.043666+00:00",
   "total_openapi_endpoints": 43,
-  "tested_endpoints": 1,
-  "untested_endpoints": 42,
-  "endpoint_coverage_pct": 2.33,
-  "total_tests": 2,
-  "passed": 2,
-  "failed": 0,
-  "skipped": 0,
+  "tested_endpoints": 36,
+  "untested_endpoints": 7,
+  "endpoint_coverage_pct": 83.72,
+  "total_tests": 153,
+  "passed": 126,
+  "failed": 14,
+  "skipped": 13,
   "errors": 0,
-  "pass_rate_pct": 100.0,
-  "valid_tests_pct": 100.0,
-  "schemas_validated": 1,
-  "schema_compliant_count": 1,
+  "pass_rate_pct": 82.35,
+  "valid_tests_pct": 90.0,
+  "schemas_validated": 20,
+  "schema_compliant_count": 20,
   "contract_compliance_pct": 100.0,
-  "server_5xx_count": 0,
-  "avg_response_time_ms": 9.0,
-  "max_response_time_ms": 13.0,
+  "server_5xx_count": 1,
+  "avg_response_time_ms": 41.51,
+  "max_response_time_ms": 1042.0,
   "by_category": {
     "positive": {
-      "total": 1,
-      "passed": 1,
+      "total": 45,
+      "passed": 23,
+      "failed": 11,
+      "skipped": 11
+    },
+    "security": {
+      "total": 34,
+      "passed": 34,
       "failed": 0,
       "skipped": 0
     },
-    "security": {
+    "negative": {
+      "total": 73,
+      "passed": 68,
+      "failed": 3,
+      "skipped": 2
+    },
+    "boundary": {
       "total": 1,
       "passed": 1,
       "failed": 0,
@@ -93,12 +105,16 @@
       "tags": [
         "Sites"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 5,
+      "tests_passed": 5,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -106,12 +122,15 @@
       "tags": [
         "Sites"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "PUT",
@@ -119,12 +138,16 @@
       "tags": [
         "Shifts"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 6,
+      "tests_passed": 6,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -132,12 +155,16 @@
       "tags": [
         "Shifts"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 4,
+      "tests_passed": 3,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "PUT",
@@ -145,12 +172,16 @@
       "tags": [
         "Managers"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 4,
+      "tests_passed": 3,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -158,12 +189,15 @@
       "tags": [
         "Managers"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "PUT",
@@ -171,12 +205,15 @@
       "tags": [
         "Bénéficiaires"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 6,
+      "tests_passed": 6,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -184,12 +221,15 @@
       "tags": [
         "Bénéficiaires"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "PUT",
@@ -197,12 +237,15 @@
       "tags": [
         "Activités"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -210,12 +253,15 @@
       "tags": [
         "Activités"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -278,12 +324,15 @@
       "tags": [
         "Shifts"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 2,
+      "tests_passed": 2,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -291,12 +340,16 @@
       "tags": [
         "Shifts"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 6,
+      "tests_passed": 6,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -304,12 +357,16 @@
       "tags": [
         "Réservations"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 6,
+      "tests_passed": 6,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -317,12 +374,16 @@
       "tags": [
         "Réservations"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 5,
+      "tests_passed": 3,
+      "tests_failed": 2,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -330,12 +391,16 @@
       "tags": [
         "Planifications"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 6,
+      "tests_passed": 6,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -343,12 +408,16 @@
       "tags": [
         "Planifications"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 6,
+      "tests_passed": 4,
+      "tests_failed": 2,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -356,12 +425,15 @@
       "tags": [
         "Managers"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 2,
+      "tests_passed": 2,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -369,12 +441,16 @@
       "tags": [
         "Managers"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 2,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -382,12 +458,16 @@
       "tags": [
         "Import Planification"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -395,12 +475,16 @@
       "tags": [
         "Bénéficiaires"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 8,
+      "tests_passed": 8,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -408,12 +492,15 @@
       "tags": [
         "Bénéficiaires"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 5,
+      "tests_passed": 5,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -421,12 +508,16 @@
       "tags": [
         "Bénéficiaires"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 5,
+      "tests_passed": 4,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -434,12 +525,16 @@
       "tags": [
         "Authentification"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 4,
+      "tests_passed": 3,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "boundary",
+        "negative",
+        "positive"
+      ]
     },
     {
       "method": "POST",
@@ -447,12 +542,15 @@
       "tags": [
         "Authentification"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 2,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive"
+      ]
     },
     {
       "method": "GET",
@@ -460,12 +558,16 @@
       "tags": [
         "Activités"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 2,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "POST",
@@ -473,12 +575,16 @@
       "tags": [
         "Activités"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 2,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -486,12 +592,16 @@
       "tags": [
         "Réservations"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 4,
+      "tests_passed": 4,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -499,12 +609,16 @@
       "tags": [
         "Planifications"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 4,
+      "tests_passed": 4,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -512,12 +626,15 @@
       "tags": [
         "Import Planification"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 2,
+      "tests_passed": 2,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -525,12 +642,15 @@
       "tags": [
         "Bénéficiaires"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 2,
+      "tests_passed": 2,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "GET",
@@ -538,12 +658,16 @@
       "tags": [
         "Bénéficiaires"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -551,12 +675,15 @@
       "tags": [
         "Shifts"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 2,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -564,12 +691,15 @@
       "tags": [
         "Réservations"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -577,12 +707,15 @@
       "tags": [
         "Planifications"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
+      "tested": true,
+      "tests_total": 3,
+      "tests_passed": 3,
       "tests_failed": 0,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "security"
+      ]
     },
     {
       "method": "DELETE",
@@ -590,14 +723,154 @@
       "tags": [
         "Managers"
       ],
-      "tested": false,
-      "tests_total": 0,
-      "tests_passed": 0,
-      "tests_failed": 0,
+      "tested": true,
+      "tests_total": 4,
+      "tests_passed": 3,
+      "tests_failed": 1,
       "tests_skipped": 0,
-      "categories_covered": []
+      "categories_covered": [
+        "negative",
+        "positive",
+        "security"
+      ]
     }
   ],
-  "discrepancies": [],
-  "run_id": 3
+  "discrepancies": [
+    {
+      "test_name": "test_get_activites__get_activites_success",
+      "method": "GET",
+      "endpoint": "/api/activites",
+      "expected_status": 200,
+      "actual_status": 404,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 200, reçu HTTP 404"
+    },
+    {
+      "test_name": "test_post_activites__create_activite_success",
+      "method": "POST",
+      "endpoint": "/api/activites",
+      "expected_status": 201,
+      "actual_status": 403,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 201, reçu HTTP 403"
+    },
+    {
+      "test_name": "test_post_auth_register__register_user_success",
+      "method": "POST",
+      "endpoint": "/api/auth/register",
+      "expected_status": 201,
+      "actual_status": 400,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 201, reçu HTTP 400"
+    },
+    {
+      "test_name": "test_post_auth_login__login_invalid_password_type",
+      "method": "POST",
+      "endpoint": "/api/auth/login",
+      "expected_status": 400,
+      "actual_status": 401,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 400, reçu HTTP 401"
+    },
+    {
+      "test_name": "test_post_beneficiaires_import__import_excel_success",
+      "method": "POST",
+      "endpoint": "/api/beneficiaires/import",
+      "expected_status": 200,
+      "actual_status": 404,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 200, reçu HTTP 404"
+    },
+    {
+      "test_name": "test_put_managers_id__update_manager_positive",
+      "method": "PUT",
+      "endpoint": "/api/managers/{id}",
+      "expected_status": 200,
+      "actual_status": 500,
+      "issue_type": "server_error_5xx",
+      "details": "Erreur serveur HTTP 500 : {\"error\":\"Not supported yet.\"}"
+    },
+    {
+      "test_name": "test_put_managers_id__update_manager_positive",
+      "method": "PUT",
+      "endpoint": "/api/managers/{id}",
+      "expected_status": 200,
+      "actual_status": 500,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 200, reçu HTTP 500"
+    },
+    {
+      "test_name": "test_post_managers__create_manager_success",
+      "method": "POST",
+      "endpoint": "/api/managers",
+      "expected_status": 201,
+      "actual_status": 403,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 201, reçu HTTP 403"
+    },
+    {
+      "test_name": "test_post_planifications__create_planification_success_shift",
+      "method": "POST",
+      "endpoint": "/api/planifications",
+      "expected_status": 201,
+      "actual_status": 404,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 201, reçu HTTP 404"
+    },
+    {
+      "test_name": "test_post_planifications__create_planification_success_manual_hour",
+      "method": "POST",
+      "endpoint": "/api/planifications",
+      "expected_status": 201,
+      "actual_status": 404,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 201, reçu HTTP 404"
+    },
+    {
+      "test_name": "test_post_reservations__create_reservation_success",
+      "method": "POST",
+      "endpoint": "/api/reservations",
+      "expected_status": 200,
+      "actual_status": 201,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 200, reçu HTTP 201"
+    },
+    {
+      "test_name": "test_post_reservations__create_reservation_invalid_lat_type",
+      "method": "POST",
+      "endpoint": "/api/reservations",
+      "expected_status": 400,
+      "actual_status": 201,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 400, reçu HTTP 201"
+    },
+    {
+      "test_name": "test_delete_managers_societeid_assign__remove_manager_positive",
+      "method": "DELETE",
+      "endpoint": "/api/managers/{societeId}/assign",
+      "expected_status": 204,
+      "actual_status": 404,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 204, reçu HTTP 404"
+    },
+    {
+      "test_name": "test_delete_shifts_id__delete_shift_positive",
+      "method": "DELETE",
+      "endpoint": "/api/shifts/{id}",
+      "expected_status": 204,
+      "actual_status": 404,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 204, reçu HTTP 404"
+    },
+    {
+      "test_name": "test_delete_shifts_id_beneficiaires__unassign_all_beneficiaries_not_found",
+      "method": "DELETE",
+      "endpoint": "/api/shifts/{id}/beneficiaires",
+      "expected_status": 404,
+      "actual_status": 403,
+      "issue_type": "status_mismatch",
+      "details": "Attendu HTTP 404, reçu HTTP 403"
+    }
+  ],
+  "run_id": 7
 }

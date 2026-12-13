@@ -1,19 +1,1221 @@
 {
   "api_title": "InnoBusiness API",
   "api_version": "1.0.0",
-  "total_endpoints": 1,
-  "total_scenarios": 2,
+  "total_endpoints": 43,
+  "total_scenarios": 189,
   "suites": [
+    {
+      "endpoint_id": "PUT /api/societes/{id}",
+      "path": "/api/societes/{id}",
+      "method": "PUT",
+      "provider_used": "gemini",
+      "model_used": "gemini-4-hydrogen",
+      "scenarios": [
+        {
+          "name": "update_societe_valid",
+          "description": "Vérifie la mise à jour complète d'une société existante avec des données valides.",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "raisonSociale": "Ateliers Kerguelen {{unique}}",
+            "identifiantUnique": "SIRET-{{unique}}",
+            "adresse": "18 rue des Cordeliers",
+            "ville": "Nantes",
+            "emailSociete": "direction_{{unique}}@kerguelen-industrie.fr",
+            "telephoneSociete": "+33240551982"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "update_societe_partial_valid",
+          "description": "Vérifie la mise à jour partielle d'une société en ne fournissant que certains champs optionnels.",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "adresse": "42 avenue Jean Jaurès",
+            "ville": "Lyon"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "update_societe_unauthenticated",
+          "description": "Vérifie que l'accès est refusé avec un statut 401 lorsque aucun jeton d'authentification n'est fourni.",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "raisonSociale": "Maison Valmont {{unique}}",
+            "identifiantUnique": "SIRET-{{unique}}",
+            "adresse": "7 impasse des Tilleuls",
+            "ville": "Bordeaux",
+            "emailSociete": "contact_{{unique}}@maison-valmont.fr",
+            "telephoneSociete": "+33556841239"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "update_societe_not_found",
+          "description": "Vérifie que la modification d'une société inexistante retourne un statut 404.",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "raisonSociale": "Logistique Mercier {{unique}}",
+            "identifiantUnique": "SIRET-{{unique}}",
+            "adresse": "25 boulevard Gambetta",
+            "ville": "Lille",
+            "emailSociete": "admin_{{unique}}@mercier-logistique.fr",
+            "telephoneSociete": "+33320748810"
+          },
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "update_societe_invalid_uuid",
+          "description": "Vérifie qu'un identifiant de société qui n'est pas un UUID valide retourne un statut 400.",
+          "category": "negative",
+          "path_params": {
+            "id": "not-a-uuid"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "raisonSociale": "Éditions Bellecour {{unique}}",
+            "identifiantUnique": "SIRET-{{unique}}",
+            "adresse": "9 quai Saint-Antoine",
+            "ville": "Toulouse",
+            "emailSociete": "bonjour_{{unique}}@editions-bellecour.fr",
+            "telephoneSociete": "+33561224790"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "update_societe_missing_body",
+          "description": "Vérifie que l'absence de corps de requête requis entraîne un statut 400.",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/societes/{id}",
+      "path": "/api/societes/{id}",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "delete_societe_success",
+          "description": "Vérifie que la suppression d'une société existante renvoie un statut 204",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 204
+        },
+        {
+          "name": "delete_societe_unauthorized",
+          "description": "Vérifie qu'une tentative de suppression sans authentification renvoie 401",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "delete_societe_not_found",
+          "description": "Vérifie qu'une tentative de suppression avec un UUID inexistant renvoie 404",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "delete_societe_invalid_uuid",
+          "description": "Vérifie qu'une tentative de suppression avec un format d'identifiant invalide renvoie 400",
+          "category": "negative",
+          "path_params": {
+            "id": "invalid-uuid-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "PUT /api/societes/{id}/manager",
+      "path": "/api/societes/{id}/manager",
+      "method": "PUT",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "assign_manager_positive",
+          "description": "Vérifie que l'assignation d'un manager valide réussit avec un code 200",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "managerId": "b82f09a8-3f41-4c12-8e12-4a7b75294e10"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "assign_manager_unauthenticated",
+          "description": "Vérifie qu'un appel sans authentification retourne un code 401",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "managerId": "b82f09a8-3f41-4c12-8e12-4a7b75294e10"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "assign_manager_invalid_societe_id",
+          "description": "Vérifie qu'un identifiant de société non UUID retourne une erreur 400",
+          "category": "negative",
+          "path_params": {
+            "id": "societe-invalide"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "managerId": "b82f09a8-3f41-4c12-8e12-4a7b75294e10"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "assign_manager_non_existent_societe",
+          "description": "Vérifie qu'assigner un manager à une société inexistante retourne une erreur 404",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "managerId": "b82f09a8-3f41-4c12-8e12-4a7b75294e10"
+          },
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "assign_manager_invalid_manager_id",
+          "description": "Vérifie qu'un format de managerId invalide retourne une erreur 400",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "managerId": "pas-un-uuid"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "assign_manager_null_value",
+          "description": "Vérifie qu'assigner managerId à null (désassignation) réussit avec un code 200",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "managerId": null
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/societes/{id}/manager",
+      "path": "/api/societes/{id}/manager",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "remove_manager_positive",
+          "description": "Retire avec succès le manager assigné à une société existante",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 204
+        },
+        {
+          "name": "remove_manager_unauthenticated",
+          "description": "Échec de la suppression du manager sans jeton d'authentification valide",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "remove_manager_not_found",
+          "description": "Échec de la suppression du manager pour un identifiant de société inexistant",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "remove_manager_invalid_uuid",
+          "description": "Échec lors de la fourniture d'un identifiant de société malformé qui n'est pas un UUID",
+          "category": "negative",
+          "path_params": {
+            "id": "not-a-uuid-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "PUT /api/sites/{id}",
+      "path": "/api/sites/{id}",
+      "method": "PUT",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "update_site_success_full",
+          "description": "Mise à jour réussie de l'ensemble des informations d'un site existant",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Centre Logistique Rhônalpin",
+            "adresse": "45 Rue de la République",
+            "ville": "Lyon",
+            "telephone": "0472102030",
+            "email": "site.lyon@logistique-pro.fr"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "update_site_success_partial",
+          "description": "Mise à jour partielle réussie avec uniquement le nom et l'email du site",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Entrepôt Sud - Nouveau Nom",
+            "email": "contact.sud@logistique-pro.fr"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "update_site_unauthenticated",
+          "description": "Tentative de modification d'un site sans jeton d'authentification",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Site Pirated"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "update_site_not_found",
+          "description": "Tentative de modification d'un site avec un identifiant UUID inexistant",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Site Inexistant"
+          },
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "update_site_invalid_uuid",
+          "description": "Échec de la requête lorsque le paramètre de chemin UUID est malformé",
+          "category": "negative",
+          "path_params": {
+            "id": "invalid-site-id-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Site Test"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/sites/{id}",
+      "path": "/api/sites/{id}",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "delete_site_success",
+          "description": "Vérifie la suppression réussie d'un site existant avec un identifiant valide.",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 204
+        },
+        {
+          "name": "delete_site_unauthorized",
+          "description": "Vérifie qu'une tentative de suppression sans authentification est rejetée.",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "delete_site_not_found",
+          "description": "Vérifie le retour d'une erreur 404 lors de la tentative de suppression d'un site inexistant.",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "delete_site_invalid_uuid",
+          "description": "Vérifie le retour d'une erreur 400 lorsque l'identifiant passé dans le chemin n'est pas un UUID valide.",
+          "category": "negative",
+          "path_params": {
+            "id": "invalid-site-uuid-999"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "PUT /api/shifts/{id}",
+      "path": "/api/shifts/{id}",
+      "method": "PUT",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "update_shift_success",
+          "description": "Mise à jour complète d'un shift avec nom et horaires valides",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Équipe Logistique Nuit",
+            "horaires": [
+              {
+                "jour": "MARDI",
+                "arriveeEntreprise": "20:30",
+                "retourDomicile": "04:30"
+              }
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "update_shift_null_fields",
+          "description": "Mise à jour d'un shift en conservant les valeurs existantes via des valeurs nulles",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": null,
+            "horaires": null
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "update_shift_unauthenticated",
+          "description": "Tentative de modification d'un shift sans authentification",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Équipe Support"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "update_shift_not_found",
+          "description": "Tentative de modification d'un shift inexistant dans la base",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Équipe Intérim"
+          },
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "update_shift_invalid_uuid",
+          "description": "Tentative de modification avec un identifiant UUID invalide",
+          "category": "negative",
+          "path_params": {
+            "id": "non-existent-uuid-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Équipe Maintenance"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "update_shift_invalid_horaires_type",
+          "description": "Tentative de modification avec un format invalide pour le champ horaires",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Équipe Polyvalente",
+            "horaires": "pas_un_tableau"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/shifts/{id}",
+      "path": "/api/shifts/{id}",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "delete_shift_positive",
+          "description": "Suppression réussie d'un shift existant avec désaffectation automatique des bénéficiaires",
+          "category": "positive",
+          "path_params": {
+            "id": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 204
+        },
+        {
+          "name": "delete_shift_unauthorized",
+          "description": "Échec de la suppression d'un shift sans authentification valide",
+          "category": "security",
+          "path_params": {
+            "id": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "delete_shift_not_found",
+          "description": "Échec de la suppression pour un identifiant de shift inexistant",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "delete_shift_invalid_uuid",
+          "description": "Échec de la suppression avec un format d'identifiant invalide",
+          "category": "negative",
+          "path_params": {
+            "id": "not-a-uuid"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "PUT /api/managers/{id}",
+      "path": "/api/managers/{id}",
+      "method": "PUT",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "update_manager_positive",
+          "description": "Met à jour les informations et la liste des sociétés d'un manager avec des données valides",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Antoine",
+            "nom": "Lemoine",
+            "telephone": "+33612345678",
+            "societeIds": [
+              "123e4567-e89b-12d3-a456-426614174000"
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "update_manager_unauthenticated",
+          "description": "Vérifie qu'un accès non authentifié est rejeté par un code 401",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Antoine",
+            "nom": "Lemoine"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "update_manager_invalid_societe_ids_type",
+          "description": "Échoue lorsque le champ societeIds n'est pas un tableau",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "societeIds": "not-an-array"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "update_manager_invalid_path_uuid",
+          "description": "Échoue lorsque l'identifiant dans le chemin n'est pas un UUID valide",
+          "category": "negative",
+          "path_params": {
+            "id": "invalid-uuid"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Sophie"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/managers/{id}",
+      "path": "/api/managers/{id}",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "delete_manager_success",
+          "description": "Vérifie la suppression réussie d'un manager existant et le désassignation de ses sociétés",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 204
+        },
+        {
+          "name": "delete_manager_unauthenticated",
+          "description": "Vérifie qu'une requête sans jeton d'authentification est refusée",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "delete_manager_not_found",
+          "description": "Vérifie le retour 404 lors de la tentative de suppression d'un manager inexistant",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "delete_manager_invalid_uuid",
+          "description": "Vérifie l'échec de la requête lorsque l'ID fourni n'est pas un UUID valide",
+          "category": "negative",
+          "path_params": {
+            "id": "invalid-uuid-format-123"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "PUT /api/beneficiaires/{id}",
+      "path": "/api/beneficiaires/{id}",
+      "method": "PUT",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "update_beneficiaire_success",
+          "description": "Vérifie la mise à jour réussie d'un bénéficiaire avec des données valides.",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "siteId": "{{existing:siteId}}",
+            "prenom": "Amina",
+            "nom": "Benali",
+            "email": "amina.benali_{{unique}}@entreprise.ma",
+            "telephone": "+212612345678",
+            "cin": "AB123456",
+            "matricule": "EMP-2024-89",
+            "adresses": [
+              {
+                "id": "{{existing:adresseId}}",
+                "rue": "12 Avenue Hassan II",
+                "ville": "Casablanca",
+                "type": "domicile",
+                "isDefault": true
+              }
+            ],
+            "typeCourse": "REGULIER",
+            "shiftId": "{{existing:shiftId}}",
+            "activiteId": "{{existing:activiteId}}"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "update_beneficiaire_unauthenticated",
+          "description": "Vérifie qu'une requête sans jeton d'authentification est rejetée avec un statut 401.",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Amina",
+            "nom": "Benali"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "update_beneficiaire_not_found",
+          "description": "Vérifie qu'une tentative de modification d'un bénéficiaire inexistant retourne une erreur 404.",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Amina",
+            "nom": "Benali"
+          },
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "update_beneficiaire_invalid_path_uuid",
+          "description": "Vérifie le rejet de la requête si l'identifiant dans l'URL n'est pas un UUID valide.",
+          "category": "negative",
+          "path_params": {
+            "id": "not-a-valid-uuid"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Amina",
+            "nom": "Benali"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "update_beneficiaire_invalid_site_id_format",
+          "description": "Vérifie le rejet de la requête si le champ siteId n'est pas un UUID valide.",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "siteId": "invalid-site-uuid"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "update_beneficiaire_invalid_adresses_type",
+          "description": "Vérifie le rejet de la requête si le champ adresses est une chaîne de caractères au lieu d'un tableau.",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "adresses": "12 Avenue Hassan II"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "update_beneficiaire_invalid_is_default_boolean",
+          "description": "Vérifie le rejet de la requête si le champ isDefault d'une adresse n'est pas un booléen.",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "adresses": [
+              {
+                "rue": "12 Avenue Hassan II",
+                "isDefault": "oui"
+              }
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/beneficiaires/{id}",
+      "path": "/api/beneficiaires/{id}",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "delete_beneficiaire_success",
+          "description": "Vérifier la suppression réussie d'un bénéficiaire existant avec un identifiant valide",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "delete_beneficiaire_unauthorized",
+          "description": "Vérifier qu'une requête sans jeton d'authentification est rejetée avec un statut 401",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "delete_beneficiaire_not_found",
+          "description": "Vérifier la réponse 404 lors de la tentative de suppression d'un bénéficiaire inexistant",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "delete_beneficiaire_invalid_uuid_format",
+          "description": "Vérifier le rejet de la requête avec un statut 400 lorsque l'identifiant n'est pas un UUID valide",
+          "category": "negative",
+          "path_params": {
+            "id": "not-a-valid-uuid-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "PUT /api/activites/{id}",
+      "path": "/api/activites/{id}",
+      "method": "PUT",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "rename_activity_success",
+          "description": "Renommer avec succès une activité en fournissant un nom et un identifiant de société valides.",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "societeId": "{{existing:societeId}}",
+            "nom": "Cours de Cardio Boxing"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "rename_activity_unauthorized",
+          "description": "Vérifier qu'une requête sans jeton d'authentification est rejetée.",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Séance d'Aquagym"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "rename_activity_not_found",
+          "description": "Tenter de renommer une activité qui n'existe pas.",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Atelier Escalade"
+          },
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "rename_activity_invalid_path_uuid",
+          "description": "Tenter de renommer une activité avec un identifiant de chemin qui n'est pas un UUID valide.",
+          "category": "negative",
+          "path_params": {
+            "id": "bad-uuid-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Stage de Pilates"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "rename_activity_invalid_societe_id_uuid",
+          "description": "Tenter de fournir un societeId au format UUID invalide dans le corps de la requête.",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "societeId": "not-a-valid-uuid",
+            "nom": "Cours de Yoga Doux"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "rename_activity_invalid_nom_type",
+          "description": "Tenter de passer un tableau au lieu d'une chaîne de caractères pour le champ nom.",
+          "category": "negative",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": [
+              "Nom Invalide"
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "rename_activity_only_nom_success",
+          "description": "Mettre à jour uniquement le nom de l'activité sans modifier la société rattachée.",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Entraînement Cross-Training"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/activites/{id}",
+      "path": "/api/activites/{id}",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "delete_activite_success",
+          "description": "Vérifier la suppression réussie d'une activité existante",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 204
+        },
+        {
+          "name": "delete_activite_unauthenticated",
+          "description": "Vérifier le rejet de la suppression sans jeton d'authentification",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "delete_activite_not_found",
+          "description": "Vérifier l'erreur 404 lors de la suppression d'une activité inexistante",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "delete_activite_invalid_uuid",
+          "description": "Vérifier l'erreur 400 lors de la transmission d'un identifiant qui n'est pas un UUID valide",
+          "category": "negative",
+          "path_params": {
+            "id": "non-valid-uuid-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
     {
       "endpoint_id": "GET /api/societes",
       "path": "/api/societes",
       "method": "GET",
-      "provider_used": "deterministic",
-      "model_used": "rules-v1",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
       "scenarios": [
         {
-          "name": "happy_path_valid_request",
-          "description": "Requête nominale valide sur GET /api/societes",
+          "name": "get_all_societes_success",
+          "description": "Vérifie la récupération de la liste des sociétés du groupe pour un utilisateur authentifié.",
           "category": "positive",
           "path_params": {},
           "query_params": {},
@@ -23,8 +1225,8 @@
           "expected_status": 200
         },
         {
-          "name": "security_without_token",
-          "description": "Vérifie le rejet HTTP 401 sans token d'authentification",
+          "name": "get_all_societes_unauthorized",
+          "description": "Vérifie le rejet de la requête avec un statut 401 lorsqu'aucun jeton d'authentification n'est fourni.",
           "category": "security",
           "path_params": {},
           "query_params": {},
@@ -32,6 +1234,2108 @@
           "body": null,
           "requires_auth": false,
           "expected_status": 401
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/societes",
+      "path": "/api/societes",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "create_societe_success_all_fields",
+          "description": "Création d'une société avec tous les paramètres de requête et tous les documents requis",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "typeSociete": "BUSINESS",
+            "raisonSociale": "Atlas Technologies SARL",
+            "identifiantUnique": "1234567M",
+            "adresse": "15 Avenue Habib Bourguiba",
+            "ville": "Tunis",
+            "emailSociete": "contact_{{unique}}@atlas-tech.tn",
+            "telephoneSociete": "+21671123456"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_societe_success_minimal_fields",
+          "description": "Création d'une société avec uniquement les paramètres obligatoires et les documents requis",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "typeSociete": "INSTANT",
+            "raisonSociale": "Nova Services SUARL"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_societe_unauthorized",
+          "description": "Tentative de création d'une société sans jeton d'authentification",
+          "category": "security",
+          "path_params": {},
+          "query_params": {
+            "typeSociete": "BUSINESS",
+            "raisonSociale": "Atlas Technologies SARL"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "create_societe_missing_type_societe",
+          "description": "Échec lors de la création en cas d'absence du paramètre obligatoire typeSociete",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "raisonSociale": "Atlas Technologies SARL"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_societe_missing_raison_sociale",
+          "description": "Échec lors de la création en cas d'absence du paramètre obligatoire raisonSociale",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "typeSociete": "BUSINESS"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_societe_invalid_type_societe_enum",
+          "description": "Échec lors de la création avec une valeur non autorisée pour l'énumération typeSociete",
+          "category": "boundary",
+          "path_params": {},
+          "query_params": {
+            "typeSociete": "ENTERPRISE",
+            "raisonSociale": "Atlas Technologies SARL"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_societe_missing_rne_document",
+          "description": "Échec lors de la création s'il manque le document rneDocument dans le corps de la requête",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "typeSociete": "BUSINESS",
+            "raisonSociale": "Maghreb Logistic SA"
+          },
+          "headers": {},
+          "body": {
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/societes/{societeId}/sites",
+      "path": "/api/societes/{societeId}/sites",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "get_sites_by_societe_success",
+          "description": "Vérifie la récupération réussie de la liste des sites d'une société existante.",
+          "category": "positive",
+          "path_params": {
+            "societeId": "{{existing:societeId}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_sites_by_societe_unauthorized",
+          "description": "Vérifie qu'une requête non authentifiée retourne un code 401.",
+          "category": "security",
+          "path_params": {
+            "societeId": "{{existing:societeId}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "get_sites_by_societe_not_found",
+          "description": "Vérifie le retour d'une erreur 404 lorsque la société spécifiée n'existe pas.",
+          "category": "negative",
+          "path_params": {
+            "societeId": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "get_sites_by_societe_invalid_uuid",
+          "description": "Vérifie qu'un identifiant de société au format non-UUID retourne une erreur 400.",
+          "category": "negative",
+          "path_params": {
+            "societeId": "invalide-societe-uuid"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/societes/{societeId}/sites",
+      "path": "/api/societes/{societeId}/sites",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "create_site_with_responsable_success",
+          "description": "Création d'un site avec les informations complètes du responsable",
+          "category": "positive",
+          "path_params": {
+            "societeId": "{{existing:societeId}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Centre Logistique Lille",
+            "adresse": "45 Boulevard des Entrepôts",
+            "ville": "Lille",
+            "telephone": "0320112233",
+            "email": "lille-site@logistique.fr",
+            "responsablePrenom": "Aurélie",
+            "responsableNom": "Vasseur",
+            "responsableTelephone": "0677889900",
+            "responsableEmail": "aurelie.vasseur_{{unique}}@logistique.fr",
+            "responsablePassword": "Password123!"
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_site_without_responsable_success",
+          "description": "Création d'un site sans désigner de responsable",
+          "category": "positive",
+          "path_params": {
+            "societeId": "{{existing:societeId}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Dépôt Régional Lyon",
+            "adresse": "12 Avenue Paul Santy",
+            "ville": "Lyon",
+            "telephone": "0478001122",
+            "email": "depot-lyon@logistique.fr"
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_site_unauthorized",
+          "description": "Vérification du rejet d'une requête sans jeton d'authentification",
+          "category": "security",
+          "path_params": {
+            "societeId": "{{existing:societeId}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Site Non Autorisé"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "create_site_societe_not_found",
+          "description": "Tentative de création d'un site pour une société inexistante",
+          "category": "negative",
+          "path_params": {
+            "societeId": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Site Fantôme"
+          },
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "create_site_invalid_societe_uuid",
+          "description": "Tentative de création avec un UUID de société malformé",
+          "category": "negative",
+          "path_params": {
+            "societeId": "invalid-uuid-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Site UUID Invalide"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/shifts",
+      "path": "/api/shifts",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "get_all_shifts_success",
+          "description": "Vérifie la récupération de la liste de tous les shifts pour un utilisateur authentifié.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_all_shifts_unauthorized",
+          "description": "Vérifie que la demande est refusée avec un statut 401 en l'absence de jeton d'authentification.",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/shifts",
+      "path": "/api/shifts",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "create_shift_success",
+          "description": "Vérifie la création réussie d'un shift avec un jour d'horaire valide.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Équipe Logistique - Session 1",
+            "horaires": [
+              {
+                "jour": "MERCREDI",
+                "arriveeEntreprise": "07:30",
+                "retourDomicile": "15:30"
+              }
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_shift_multiple_days_success",
+          "description": "Vérifie la création réussie d'un shift planifié sur plusieurs jours.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Support Client Astreinte",
+            "horaires": [
+              {
+                "jour": "SAMEDI",
+                "arriveeEntreprise": "09:00",
+                "retourDomicile": "18:00"
+              },
+              {
+                "jour": "DIMANCHE",
+                "arriveeEntreprise": "10:00",
+                "retourDomicile": "17:00"
+              }
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_shift_unauthenticated",
+          "description": "Vérifie qu'un utilisateur non authentifié ne peut pas créer un shift.",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Shift Securité",
+            "horaires": [
+              {
+                "jour": "JEUDI",
+                "arriveeEntreprise": "08:00",
+                "retourDomicile": "16:00"
+              }
+            ]
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "create_shift_empty_horaires",
+          "description": "Vérifie l'échec de la création lorsqu'aucun horaire n'est fourni dans la liste.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Shift Invalide Sans Horaire",
+            "horaires": []
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_shift_missing_horaires",
+          "description": "Vérifie le rejet de la requête si le champ horaires est omis.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Shift Incomplet"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_shift_invalid_horaires_type",
+          "description": "Vérifie qu'un type de donnée incorrect pour le champ horaires provoque une erreur 400.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "nom": "Shift Format Invalide",
+            "horaires": "LUNDI DE 09H A 17H"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/reservations",
+      "path": "/api/reservations",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "get_reservations_no_filters",
+          "description": "Vérifie la récupération de la liste de toutes les réservations sans aucun filtre.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_reservations_with_filters",
+          "description": "Vérifie la recherche de réservations avec des filtres valides.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "participant": "Sophie Martin",
+            "statut": "CONFIRMED",
+            "du": "2024-06-01",
+            "au": "2024-06-30",
+            "siteId": "{{existing:siteId}}",
+            "chauffeur": "Marc Antoine"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_reservations_unauthenticated",
+          "description": "Vérifie le rejet de la requête sans jeton d'authentification.",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "get_reservations_invalid_site_id_format",
+          "description": "Vérifie qu'une erreur 400 est retournée lorsque l'identifiant du site n'est pas un UUID valide.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "siteId": "not-a-valid-uuid"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "get_reservations_invalid_du_format",
+          "description": "Vérifie qu'une erreur 400 est retournée lorsque la date de début 'du' a un format invalide.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "du": "01-06-2024"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "get_reservations_invalid_au_format",
+          "description": "Vérifie qu'une erreur 400 est retournée lorsque la date de fin 'au' a un format invalide.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "au": "invalid-date"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/reservations",
+      "path": "/api/reservations",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "create_reservation_success",
+          "description": "Création réussie d'une réservation de trajet avec des données valides",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "beneficiaireId": "{{existing:beneficiaireId}}",
+            "typeCourse": "STANDARD",
+            "modeHoraire": "PLANIFIEE",
+            "dateHeurePlanifiee": "2026-09-15T10:00:00",
+            "adresseDepart": "12 Rue de la Paix, 75002 Paris",
+            "latDepart": 48.8687,
+            "lngDepart": 2.3312,
+            "adresseArrivee": "Aéroport Paris-Charles de Gaulle, 95700 Roissy-en-France",
+            "latArrivee": 49.0097,
+            "lngArrivee": 2.5479
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "create_reservation_unauthorized",
+          "description": "Échec de la réservation en l'absence de jeton d'authentification",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "beneficiaireId": "{{existing:beneficiaireId}}",
+            "typeCourse": "STANDARD",
+            "modeHoraire": "INSTANTANEE",
+            "adresseDepart": "5 Place Bellecour, 69002 Lyon",
+            "latDepart": 45.7578,
+            "lngDepart": 4.832,
+            "adresseArrivee": "Gare de Lyon-Parrache, 69002 Lyon",
+            "latArrivee": 45.7485,
+            "lngArrivee": 4.8258
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "create_reservation_invalid_uuid",
+          "description": "Échec de la création lorsque l'identifiant du bénéficiaire n'est pas un UUID valide",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "beneficiaireId": "bad-uuid-format",
+            "typeCourse": "STANDARD",
+            "modeHoraire": "INSTANTANEE",
+            "adresseDepart": "10 Promenade des Anglais, 06000 Nice",
+            "latDepart": 43.695,
+            "lngDepart": 7.265,
+            "adresseArrivee": "Aéroport Nice Côte d'Azur, 06200 Nice",
+            "latArrivee": 43.6653,
+            "lngArrivee": 7.215
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_reservation_invalid_lat_type",
+          "description": "Échec de la création lorsque la latitude de départ est une chaîne de caractères au lieu d'un nombre",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "beneficiaireId": "{{existing:beneficiaireId}}",
+            "typeCourse": "STANDARD",
+            "modeHoraire": "INSTANTANEE",
+            "adresseDepart": "1 Place du Capitole, 31000 Toulouse",
+            "latDepart": "43.6047",
+            "lngDepart": 1.4442,
+            "adresseArrivee": "Gare de Toulouse-Matabiau, 31500 Toulouse",
+            "latArrivee": 43.6111,
+            "lngArrivee": 1.4536
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_reservation_invalid_lng_type",
+          "description": "Échec de la création lorsque la longitude d'arrivée est un booléen au lieu d'un nombre",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "beneficiaireId": "{{existing:beneficiaireId}}",
+            "typeCourse": "STANDARD",
+            "modeHoraire": "INSTANTANEE",
+            "adresseDepart": "Place de la Comédie, 34000 Montpellier",
+            "latDepart": 43.6085,
+            "lngDepart": 3.8795,
+            "adresseArrivee": "Gare de Montpellier Saint-Roch, 34000 Montpellier",
+            "latArrivee": 43.6047,
+            "lngArrivee": true
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/planifications",
+      "path": "/api/planifications",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "get_planifications_success_default",
+          "description": "Vérifie la récupération de la liste des planifications sans aucun filtre.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_planifications_success_with_filters",
+          "description": "Vérifie la récupération de la liste des planifications avec tous les filtres optionnels valides.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "dateDebut": "2024-09-01",
+            "dateFin": "2024-09-30",
+            "shiftId": "{{existing:shiftId}}",
+            "siteId": "{{existing:siteId}}",
+            "statut": "PUBLIE"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_planifications_unauthorized",
+          "description": "Vérifie le rejet de la requête lorsqu'aucun jeton d'authentification n'est fourni.",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "get_planifications_invalid_date_debut",
+          "description": "Vérifie qu'une erreur 400 est retournée si le paramètre dateDebut a un format de date invalide.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "dateDebut": "01-09-2024"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "get_planifications_invalid_shift_id",
+          "description": "Vérifie qu'une erreur 400 est retournée si le paramètre shiftId n'est pas un UUID valide.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "shiftId": "invalid-uuid-format"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "get_planifications_invalid_site_id",
+          "description": "Vérifie qu'une erreur 400 est retournée si le paramètre siteId n'est pas un UUID valide.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "siteId": "not-a-valid-uuid"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/planifications",
+      "path": "/api/planifications",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "create_planification_success_shift",
+          "description": "Vérifie la création réussie d'une planification avec un identifiant de poste et des dates",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "dates": [
+              "2026-06-01",
+              "2026-06-02"
+            ],
+            "shiftId": "123e4567-e89b-12d3-a456-426614174000",
+            "direction": "ALLER",
+            "siteId": "789e4567-e89b-12d3-a456-426614174999",
+            "beneficiaireIds": [
+              "456e4567-e89b-12d3-a456-426614174888"
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_planification_success_manual_hour",
+          "description": "Vérifie la création réussie d'une planification avec une heure manuelle et un site",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "dates": [
+              "2026-07-10"
+            ],
+            "heureManuelle": "08:30",
+            "direction": "RETOUR",
+            "siteId": "789e4567-e89b-12d3-a456-426614174999"
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_planification_unauthorized",
+          "description": "Vérifie qu'un accès non authentifié est rejeté par une erreur 401",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "dates": [
+              "2026-06-01"
+            ],
+            "shiftId": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "create_planification_invalid_shift_id",
+          "description": "Vérifie l'échec lors de l'envoi d'un format UUID invalide pour shiftId",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "dates": [
+              "2026-06-01"
+            ],
+            "shiftId": "invalid-uuid-format"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_planification_invalid_beneficiaire_id",
+          "description": "Vérifie l'échec lors de l'envoi d'un format UUID invalide dans beneficiaireIds",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "dates": [
+              "2026-06-01"
+            ],
+            "heureManuelle": "14:00",
+            "beneficiaireIds": [
+              "not-a-uuid"
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_planification_invalid_dates_type",
+          "description": "Vérifie l'échec lorsque le champ dates n'est pas un tableau",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "dates": "2026-06-01",
+            "shiftId": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/managers",
+      "path": "/api/managers",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "get_all_managers_positive",
+          "description": "Récupère avec succès la liste de tous les managers",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_all_managers_unauthorized",
+          "description": "Refuse l'accès à la liste des managers si l'utilisateur n'est pas authentifié",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/managers",
+      "path": "/api/managers",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "create_manager_success",
+          "description": "Vérifie la création réussie d'un manager avec des données valides",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Alexandre",
+            "nom": "Morel",
+            "email": "alexandre.morel_{{unique}}@example.com",
+            "telephone": "+33612345678",
+            "password": "SecurePassword123!",
+            "societeIds": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_manager_unauthorized",
+          "description": "Vérifie qu'un accès non authentifié est rejeté par une erreur 401",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Alexandre",
+            "nom": "Morel",
+            "email": "alexandre.morel_{{unique}}@example.com",
+            "telephone": "+33612345678",
+            "password": "SecurePassword123!",
+            "societeIds": [
+              "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+            ]
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "create_manager_invalid_societe_ids_type",
+          "description": "Vérifie qu'un type invalide pour le champ societeIds retourne une erreur 400",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Alexandre",
+            "nom": "Morel",
+            "email": "alexandre.morel_{{unique}}@example.com",
+            "telephone": "+33612345678",
+            "password": "SecurePassword123!",
+            "societeIds": "not-an-array"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/import-planification",
+      "path": "/api/import-planification",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "import_valid_csv_file",
+          "description": "Vérifie l'import réussi d'un fichier CSV valide avec création des planifications",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "file": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "import_missing_file",
+          "description": "Vérifie qu'une erreur 400 est renvoyée si le fichier obligatoire est absent",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {},
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "import_unauthorized",
+          "description": "Vérifie qu'une erreur 401 est renvoyée si l'utilisateur n'est pas authentifié",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "file": "{{file}}"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/beneficiaires",
+      "path": "/api/beneficiaires",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "get_all_beneficiaires_success",
+          "description": "Récupération de la liste complète des bénéficiaires sans filtres.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_all_beneficiaires_with_filters",
+          "description": "Récupération des bénéficiaires filtrés par recherche, site, et pagination.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "search": "Moreau",
+            "siteId": "{{existing:siteId}}",
+            "page": 1,
+            "size": 20
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_all_beneficiaires_with_specific_params",
+          "description": "Récupération des bénéficiaires filtrés par matricule, statut et société.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "matricule": "MAT-8492",
+            "status": "actif",
+            "societeId": "{{existing:societeId}}"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_all_beneficiaires_unauthorized",
+          "description": "Échec de la récupération des bénéficiaires sans jeton d'authentification.",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "get_all_beneficiaires_invalid_site_id_uuid",
+          "description": "Échec lors du filtrage avec un identifiant de site au format UUID invalide.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "siteId": "invalid-uuid-format"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "get_all_beneficiaires_invalid_activite_id_uuid",
+          "description": "Échec lors du filtrage avec un activiteId au format UUID invalide.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "activiteId": "123-not-a-valid-uuid"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "get_all_beneficiaires_invalid_page_type",
+          "description": "Échec lors du filtrage avec un paramètre de page non entier.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "page": "premiere_page"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "get_all_beneficiaires_invalid_size_type",
+          "description": "Échec lors du filtrage avec un paramètre de taille de page non entier.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "size": "invalid_size"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/beneficiaires",
+      "path": "/api/beneficiaires",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "create_beneficiaire_success",
+          "description": "Vérifie la création réussie d'un bénéficiaire avec des données valides",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "siteId": "{{existing:siteId}}",
+            "prenom": "Yassine",
+            "nom": "Benjelloun",
+            "email": "yassine.benjelloun_{{unique}}@example.ma",
+            "telephone": "+212661234567",
+            "cin": "AB123456",
+            "matricule": "MAT-9876",
+            "adresses": [
+              {
+                "rue": "45 Boulevard Zerktouni",
+                "ville": "Casablanca",
+                "type": "Domicile",
+                "isDefault": true
+              }
+            ],
+            "typeCourse": "Standard",
+            "shiftId": "{{existing:shiftId}}",
+            "activiteId": "{{existing:activiteId}}"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "create_beneficiaire_unauthorized",
+          "description": "Vérifie le refus de création d'un bénéficiaire sans authentification",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Khadija",
+            "nom": "Bennani",
+            "email": "khadija.bennani_{{unique}}@example.ma"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "create_beneficiaire_invalid_site_id",
+          "description": "Vérifie l'échec de la création si le format du siteId n'est pas un UUID valide",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "siteId": "invalid-uuid-format",
+            "prenom": "Omar",
+            "nom": "Tazi",
+            "email": "omar.tazi_{{unique}}@example.ma"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_beneficiaire_invalid_shift_id",
+          "description": "Vérifie l'échec de la création si le shiftId n'est pas au format UUID",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Sanae",
+            "nom": "Chaoui",
+            "shiftId": "not-a-valid-uuid"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_beneficiaire_invalid_adresses_type",
+          "description": "Vérifie l'échec de la création si adresses est une chaîne au lieu d'un tableau",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Amine",
+            "nom": "El Fassi",
+            "adresses": "12 Rue de Fès, Rabat"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "create_beneficiaire_invalid_is_default_type",
+          "description": "Vérifie l'échec si le champ isDefault d'une adresse n'est pas un booléen",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "prenom": "Nadia",
+            "nom": "Alami",
+            "adresses": [
+              {
+                "rue": "10 Avenue Anfa",
+                "ville": "Casablanca",
+                "isDefault": "oui"
+              }
+            ]
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/beneficiaires/import",
+      "path": "/api/beneficiaires/import",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "import_excel_success",
+          "description": "Vérifie l'importation réussie d'un fichier Excel valide avec un identifiant de site correct.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "siteId": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "headers": {},
+          "body": {
+            "file": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "import_excel_unauthorized",
+          "description": "Vérifie qu'un accès non authentifié est rejeté avec le code 401.",
+          "category": "security",
+          "path_params": {},
+          "query_params": {
+            "siteId": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "headers": {},
+          "body": {
+            "file": "{{file}}"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "import_excel_missing_site_id",
+          "description": "Vérifie qu'omettre le paramètre requis siteId renvoie une erreur 400.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "file": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "import_excel_invalid_site_id",
+          "description": "Vérifie qu'un siteId au format non UUID renvoie une erreur 400.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "siteId": "not-a-uuid"
+          },
+          "headers": {},
+          "body": {
+            "file": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "import_excel_missing_file",
+          "description": "Vérifie que l'absence du fichier obligatoire dans le corps de la requête renvoie une erreur 400.",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "siteId": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "headers": {},
+          "body": {},
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/auth/register",
+      "path": "/api/auth/register",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "register_user_success",
+          "description": "Vérifie la création réussie d'un compte utilisateur avec tous les champs requis et les documents obligatoires",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "prenom": "Alexandre",
+            "nom": "Moreau",
+            "telephone": "+33612345678",
+            "email": "alexandre.moreau_{{unique}}@example.com",
+            "password": "SecurePassword123!",
+            "confirmPassword": "SecurePassword123!",
+            "typeSociete": "BUSINESS",
+            "nomGroupe": "Moreau Group",
+            "raisonSociale": "Moreau SARL"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "register_missing_required_query_param",
+          "description": "Vérifie qu'omettre un paramètre requis comme le nom retourne une erreur 400",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "prenom": "Alexandre",
+            "telephone": "+33612345678",
+            "email": "alexandre.moreau_{{unique}}@example.com",
+            "password": "SecurePassword123!",
+            "confirmPassword": "SecurePassword123!",
+            "typeSociete": "BUSINESS",
+            "nomGroupe": "Moreau Group",
+            "raisonSociale": "Moreau SARL"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "register_invalid_enum_type_societe",
+          "description": "Vérifie qu'une valeur invalide pour typeSociete en dehors de l'énumération retourne une erreur 400",
+          "category": "boundary",
+          "path_params": {},
+          "query_params": {
+            "prenom": "Alexandre",
+            "nom": "Moreau",
+            "telephone": "+33612345678",
+            "email": "alexandre.moreau_{{unique}}@example.com",
+            "password": "SecurePassword123!",
+            "confirmPassword": "SecurePassword123!",
+            "typeSociete": "INVALID_TYPE",
+            "nomGroupe": "Moreau Group",
+            "raisonSociale": "Moreau SARL"
+          },
+          "headers": {},
+          "body": {
+            "rneDocument": "{{file}}",
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "register_missing_required_body_file",
+          "description": "Vérifie qu'omettre un document obligatoire dans le corps de la requête retourne une erreur 400",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "prenom": "Alexandre",
+            "nom": "Moreau",
+            "telephone": "+33612345678",
+            "email": "alexandre.moreau_{{unique}}@example.com",
+            "password": "SecurePassword123!",
+            "confirmPassword": "SecurePassword123!",
+            "typeSociete": "BUSINESS",
+            "nomGroupe": "Moreau Group",
+            "raisonSociale": "Moreau SARL"
+          },
+          "headers": {},
+          "body": {
+            "patenteDocument": "{{file}}",
+            "cinGerantDocument": "{{file}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/auth/login",
+      "path": "/api/auth/login",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "login_success",
+          "description": "Vérifier qu'un utilisateur peut se connecter avec des identifiants valides",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "email": "{{auth:email}}",
+            "password": "{{auth:password}}"
+          },
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "login_invalid_password_type",
+          "description": "Vérifier la réponse d'erreur quand un booléen est transmis à la place d'une chaîne pour le mot de passe",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "email": "{{auth:email}}",
+            "password": true
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "login_invalid_email_array_type",
+          "description": "Vérifier la réponse d'erreur quand un tableau est transmis à la place d'une chaîne pour l'email",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "email": [
+              "admin@inno.tn"
+            ],
+            "password": "{{auth:password}}"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/activites",
+      "path": "/api/activites",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "get_activites_success",
+          "description": "Vérifie la récupération de la liste des activités avec un paramètre societeId valide",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "societeId": "b1a03f42-7c89-4e56-9a12-8e3b5e4f6a7d"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_activites_unauthorized",
+          "description": "Vérifie qu'un appel sans authentification retourne une erreur 401",
+          "category": "security",
+          "path_params": {},
+          "query_params": {
+            "societeId": "b1a03f42-7c89-4e56-9a12-8e3b5e4f6a7d"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "get_activites_invalid_uuid",
+          "description": "Vérifie qu'un paramètre societeId au format invalide retourne une erreur 400",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "societeId": "not-a-valid-uuid"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "POST /api/activites",
+      "path": "/api/activites",
+      "method": "POST",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "create_activite_success",
+          "description": "Vérifie la création réussie d'une activité avec des données valides",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "societeId": "123e4567-e89b-12d3-a456-426614174000",
+            "nom": "Atelier Developpement Web"
+          },
+          "requires_auth": true,
+          "expected_status": 201
+        },
+        {
+          "name": "create_activite_unauthorized",
+          "description": "Vérifie qu'une tentative de création sans authentification retourne une erreur 401",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "societeId": "123e4567-e89b-12d3-a456-426614174000",
+            "nom": "Atelier Securite"
+          },
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "create_activite_invalid_societe_id",
+          "description": "Vérifie qu'un identifiant de société invalide (non UUID) retourne une erreur 400",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": {
+            "societeId": "not-a-valid-uuid",
+            "nom": "Atelier Design"
+          },
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/reservations/route",
+      "path": "/api/reservations/route",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "calculate_route_success",
+          "description": "Vérifie le calcul réussi d'un itinéraire avec des coordonnées valides",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "latDepart": 48.8566,
+            "lngDepart": 2.3522,
+            "latArrivee": 45.764,
+            "lngArrivee": 4.8357
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "calculate_route_unauthorized",
+          "description": "Vérifie qu'un accès non authentifié est rejeté",
+          "category": "security",
+          "path_params": {},
+          "query_params": {
+            "latDepart": 48.8566,
+            "lngDepart": 2.3522,
+            "latArrivee": 45.764,
+            "lngArrivee": 4.8357
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "calculate_route_missing_lat_depart",
+          "description": "Vérifie qu'une erreur 400 est renvoyée si latDepart est absent",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "lngDepart": 2.3522,
+            "latArrivee": 45.764,
+            "lngArrivee": 4.8357
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "calculate_route_invalid_lat_depart_type",
+          "description": "Vérifie qu'une erreur 400 est renvoyée si latDepart n'est pas un nombre valide",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "latDepart": "invalid-latitude",
+            "lngDepart": 2.3522,
+            "latArrivee": 45.764,
+            "lngArrivee": 4.8357
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/planifications/shifts-disponibles",
+      "path": "/api/planifications/shifts-disponibles",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "get_shifts_success",
+          "description": "Vérifie la récupération réussie des shifts disponibles pour une date valide",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "date": "2024-10-15"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "get_shifts_unauthorized",
+          "description": "Vérifie qu'un accès sans authentification retourne une erreur 401",
+          "category": "security",
+          "path_params": {},
+          "query_params": {
+            "date": "2024-10-15"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "get_shifts_missing_date",
+          "description": "Vérifie qu'omettre le paramètre requis date retourne une erreur 400",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "get_shifts_invalid_date_format",
+          "description": "Vérifie qu'un format de date invalide retourne une erreur 400",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "date": "15-10-2024"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/import-planification/modele",
+      "path": "/api/import-planification/modele",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "download_csv_template_positive",
+          "description": "Vérifie le téléchargement réussi du modèle CSV de planification avec un utilisateur authentifié.",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "download_csv_template_unauthorized",
+          "description": "Vérifie qu'un accès non authentifié au téléchargement du modèle CSV est refusé.",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/beneficiaires/modele",
+      "path": "/api/beneficiaires/modele",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "download_template_success",
+          "description": "Permet de télécharger avec succès le modèle Excel des bénéficiaires",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "download_template_unauthorized",
+          "description": "Refuse le téléchargement du modèle Excel si l'utilisateur n'est pas authentifié",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "GET /api/beneficiaires/export",
+      "path": "/api/beneficiaires/export",
+      "method": "GET",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "export_excel_success",
+          "description": "Vérifie que l'exportation des bénéficiaires en Excel réussit avec des paramètres valides",
+          "category": "positive",
+          "path_params": {},
+          "query_params": {
+            "siteId": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "export_excel_unauthorized",
+          "description": "Vérifie qu'un accès non authentifié à l'exportation est rejeté avec un code 401",
+          "category": "security",
+          "path_params": {},
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "export_excel_invalid_site_id",
+          "description": "Vérifie qu'un format de UUID invalide pour le paramètre siteId renvoie une erreur 400",
+          "category": "negative",
+          "path_params": {},
+          "query_params": {
+            "siteId": "not-a-uuid"
+          },
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/shifts/{id}/beneficiaires",
+      "path": "/api/shifts/{id}/beneficiaires",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.6-flash",
+      "scenarios": [
+        {
+          "name": "unassign_all_beneficiaries_success",
+          "description": "Vérifie que la désaffectation de tous les bénéficiaires d'un shift existant réussit avec un statut 200.",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "unassign_all_beneficiaries_unauthorized",
+          "description": "Vérifie qu'une requête sans jeton d'authentification est rejetée avec un statut 401.",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "unassign_all_beneficiaries_not_found",
+          "description": "Vérifie qu'une erreur 404 est renvoyée lorsque le shift spécifié n'existe pas.",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "unassign_all_beneficiaries_invalid_uuid",
+          "description": "Vérifie qu'une erreur 400 est renvoyée si l'identifiant du shift n'est pas au format UUID valide.",
+          "category": "negative",
+          "path_params": {
+            "id": "shift-invalid-uuid-99"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/reservations/{id}",
+      "path": "/api/reservations/{id}",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "cancel_reservation_success",
+          "description": "Vérifie qu'une réservation existante peut être annulée avec succès.",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 200
+        },
+        {
+          "name": "cancel_reservation_unauthorized",
+          "description": "Vérifie qu'une tentative d'annulation sans authentification est rejetée.",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "cancel_reservation_not_found",
+          "description": "Vérifie qu'une tentative d'annulation sur un identifiant inexistant retourne une erreur.",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "cancel_reservation_invalid_uuid",
+          "description": "Vérifie qu'un identifiant au format invalide retourne une erreur de validation.",
+          "category": "negative",
+          "path_params": {
+            "id": "not-a-valid-uuid"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/planifications/{id}",
+      "path": "/api/planifications/{id}",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "cancel_planification_success",
+          "description": "Vérifie qu'une planification existante peut être annulée avec succès",
+          "category": "positive",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 204
+        },
+        {
+          "name": "cancel_planification_unauthorized",
+          "description": "Vérifie qu'un appel sans authentification retourne une erreur 401",
+          "category": "security",
+          "path_params": {
+            "id": "{{existing:id}}"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "cancel_planification_not_found",
+          "description": "Vérifie qu'une tentative d'annulation sur un identifiant inexistant retourne 404",
+          "category": "negative",
+          "path_params": {
+            "id": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
+        },
+        {
+          "name": "cancel_planification_invalid_uuid",
+          "description": "Vérifie qu'un identifiant au format invalide retourne 400",
+          "category": "negative",
+          "path_params": {
+            "id": "not-a-uuid"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        }
+      ],
+      "rejected": [],
+      "error": null
+    },
+    {
+      "endpoint_id": "DELETE /api/managers/{societeId}/assign",
+      "path": "/api/managers/{societeId}/assign",
+      "method": "DELETE",
+      "provider_used": "gemini",
+      "model_used": "gemini-3.5-flash-lite",
+      "scenarios": [
+        {
+          "name": "remove_manager_positive",
+          "description": "Vérifie le retrait réussi du manager d'une société avec un UUID valide",
+          "category": "positive",
+          "path_params": {
+            "societeId": "b1a2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 204
+        },
+        {
+          "name": "remove_manager_unauthenticated",
+          "description": "Vérifie qu'un accès non authentifié est rejeté avec une erreur 401",
+          "category": "security",
+          "path_params": {
+            "societeId": "b1a2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": false,
+          "expected_status": 401
+        },
+        {
+          "name": "remove_manager_invalid_uuid",
+          "description": "Vérifie qu'un format d'UUID invalide dans le chemin retourne une erreur 400",
+          "category": "negative",
+          "path_params": {
+            "societeId": "invalid-uuid-format"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 400
+        },
+        {
+          "name": "remove_manager_non_existent",
+          "description": "Vérifie qu'une tentative de retrait sur un identifiant de société inexistant retourne une erreur 404",
+          "category": "negative",
+          "path_params": {
+            "societeId": "00000000-0000-0000-0000-000000000000"
+          },
+          "query_params": {},
+          "headers": {},
+          "body": null,
+          "requires_auth": true,
+          "expected_status": 404
         }
       ],
       "rejected": [],
