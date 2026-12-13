@@ -130,26 +130,19 @@ Backend API and interactive Swagger docs will be available at `http://127.0.0.1:
 ### 2. Run the Frontend (React / Vite — Port `5173`)
 
 ```powershell
-cd C:\SpringBoot\ai-api-tester\frontend
+cd C:\ai-api-tester\frontend
 npm install
 npm run dev
 ```
 
 Open the web interface at `http://localhost:5173`.
 
-### 3. Run the Target API (`inno` — Port `8080`, Optional)
-
-```powershell
-cd C:\SpringBoot\inno
-.\mvnw.cmd spring-boot:run
-```
-
 OpenAPI specification endpoint: `http://localhost:8080/v3/api-docs`.
 
-### 4. CLI Pipeline Execution (Alternative to Web UI)
+### 3. CLI Pipeline Execution (Alternative to Web UI)
 
 ```powershell
-cd C:\SpringBoot\ai-api-tester
+cd C:\ai-api-tester
 .\venv\Scripts\python.exe main.py
 .\venv\Scripts\python.exe run_module2.py --limit 0
 .\venv\Scripts\python.exe run_module3.py
@@ -159,7 +152,7 @@ cd C:\SpringBoot\ai-api-tester
 
 ---
 
-## 6. Experimental Results on InnoBusiness API
+## 4. Experimental Results on InnoBusiness API
 
 Full-suite campaign executed against the `InnoBusiness` Spring Boot API:
 
